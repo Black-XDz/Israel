@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Israël Immobilier Tout Kinshasa — Agence immobilière à Kinshasa</title>
+<meta name="description" content="Israël Immobilier Tout Kinshasa : vente et location de terrains, maisons, villas, immeubles et locaux commerciaux à Kinshasa, RDC. Gestion et conseil, ouvert 24h/24.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-950:#0a2b28;
+    --teal-900:#0F2E2C;
+    --teal-800:#153e3b;
+    --gold-600:#B8894A;
+    --gold-500:#C9A24B;
+    --gold-300:#e3c988;
+    --cream:#FAF8F5;
+    --cream-2:#F2EEE6;
+    --ink:#1E1E1E;
+    --ink-soft:#4a4a46;
+    --line: rgba(30,30,30,0.12);
+    --line-gold: rgba(201,162,75,0.4);
+    --radius: 2px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,h4{font-family: var(--serif); font-weight:500; line-height:1.15; color: var(--teal-900);}
+  .container{ max-width:1240px; margin:0 auto; padding:0 32px;}
+  section{ position:relative; }
+  .eyebrow{
+    font-family: var(--sans);
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--gold-600);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--gold-500);
+    display:inline-block;
+  }
+  .dossier-tag{
+    font-family: var(--sans);
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    color: var(--ink-soft);
+    text-transform:uppercase;
+    border:1px solid var(--line);
+    padding:3px 10px;
+    display:inline-block;
+    border-radius:20px;
+    opacity:0.75;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 28px;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:0.88rem;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    cursor:pointer;
+    transition: all .25s ease;
+    border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-gold{ background: var(--gold-500); color: var(--teal-950); }
+  .btn-gold:hover{ background: var(--gold-600); transform: translateY(-1px); }
+  .btn-outline{ border-color: rgba(250,248,245,0.4); color: var(--cream); }
+  .btn-outline:hover{ border-color: var(--cream); background: rgba(250,248,245,0.08); }
+  .btn-outline-dark{ border-color: var(--teal-900); color: var(--teal-900); }
+  .btn-outline-dark:hover{ background: var(--teal-900); color: var(--cream); }
+
+  /* reveal */
+  .reveal{ opacity:0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background: rgba(10,43,40,0.0);
+    transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:26px 0;
+  }
+  header.scrolled{
+    background: rgba(10,43,40,0.96);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    padding:14px 0;
+    backdrop-filter: blur(6px);
+  }
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; flex-direction:column; line-height:1; }
+  .logo .mark{ font-family:var(--serif); font-size:1.4rem; letter-spacing:0.03em; color:var(--cream); }
+  .logo .mark b{ color: var(--gold-500); font-weight:500; }
+  .logo .sub{ font-size:0.58rem; letter-spacing:0.22em; color: rgba(250,248,245,0.55); text-transform:uppercase; margin-top:3px;}
+  nav.main-nav{ display:flex; align-items:center; gap:38px; }
+  nav.main-nav a{
+    color: rgba(250,248,245,0.85);
+    font-size:0.86rem;
+    font-weight:500;
+    position:relative;
+    padding:4px 0;
+  }
+  nav.main-nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold-500);
+    transition: width .25s ease;
+  }
+  nav.main-nav a:hover::after{ width:100%; }
+  .header-actions{ display:flex; align-items:center; gap:16px; }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:250; }
+  .burger span{ width:24px; height:2px; background:var(--cream); display:block; }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:300;
+    width:58px; height:58px; border-radius:50%;
+    background:#0F2E2C; border:1px solid var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transition: transform .25s ease;
+  }
+  .wa-float:hover{ transform: scale(1.08); }
+  .wa-float svg{ width:26px; height:26px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    background:
+      linear-gradient(120deg, rgba(10,43,40,0.93) 0%, rgba(10,43,40,0.82) 45%, rgba(21,62,59,0.55) 100%),
+      var(--hero-art);
+    background-size:cover; background-position:center;
+    position:relative;
+    padding-top:120px; padding-bottom:80px;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse at 75% 30%, rgba(201,162,75,0.14), transparent 55%);
+  }
+  .hero-grid{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap:60px; align-items:center; position:relative; z-index:2;}
+  .hero-tag{ color: var(--gold-300); }
+  .hero h1{
+    color: var(--cream);
+    font-size: clamp(2.4rem, 5vw, 3.7rem);
+    margin: 22px 0 24px;
+    max-width: 15ch;
+  }
+  .hero h1 em{ font-style:italic; color: var(--gold-500); }
+  .hero p.lead{
+    color: rgba(250,248,245,0.82);
+    font-size:1.08rem;
+    max-width: 46ch;
+    margin-bottom:36px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+  .hero-meta{ display:flex; gap:34px; flex-wrap:wrap; }
+  .hero-meta div{ border-left:1px solid var(--line-gold); padding-left:14px; }
+  .hero-meta .num{ font-family:var(--serif); color:var(--gold-500); font-size:1.5rem; display:block; }
+  .hero-meta .lbl{ font-size:0.72rem; color:rgba(250,248,245,0.6); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* Hero visual: layered dossier card evoking the interior described in brief */
+  .hero-visual{ position:relative; }
+  .property-card{
+    background: linear-gradient(160deg, #caa15a 0%, #a9793c 38%, #7c5426 100%);
+    border-radius: 3px;
+    aspect-ratio: 4/5;
+    position:relative;
+    overflow:hidden;
+    box-shadow: 0 40px 70px rgba(0,0,0,0.45);
+  }
+  .property-card .marble{
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 40px),
+      linear-gradient(200deg, #efe6d3 0%, #e8dcc0 40%, #cbb385 100%);
+    height:38%; bottom:0; top:auto;
+  }
+  .property-card .leather{
+    position:absolute; left:10%; right:10%; bottom:16%; height:34%;
+    background: linear-gradient(160deg, #241a12, #14100b);
+    border-radius:6px 6px 2px 2px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(201,162,75,0.15);
+  }
+  .property-card .leather::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent);
+  }
+  .property-card .wall{
+    position:absolute; top:0; left:0; right:0; height:62%;
+    background: linear-gradient(180deg, #c98f3f 0%, #b57a35 60%, #9c6829 100%);
+  }
+  .property-card .frame-caption{
+    position:absolute; bottom:18px; left:18px; right:18px;
+    color: var(--cream); font-size:0.7rem; letter-spacing:0.06em;
+    display:flex; justify-content:space-between; align-items:center;
+    z-index:3;
+  }
+  .property-card .frame-caption span:first-child{ font-family:var(--serif); font-style:italic; font-size:0.95rem;}
+  .card-tag-top{
+    position:absolute; top:18px; left:18px; z-index:3;
+    background:rgba(10,43,40,0.85); color:var(--gold-300);
+    font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding:6px 12px; border-radius:20px; border:1px solid rgba(201,162,75,0.4);
+  }
+  .float-note{
+    position:absolute; bottom:-26px; left:-26px;
+    background: var(--cream); padding:18px 22px; box-shadow:0 20px 40px rgba(0,0,0,0.18);
+    max-width:230px; border-left:3px solid var(--gold-500);
+  }
+  .float-note .stars{ color:var(--gold-500); font-size:0.85rem; margin-bottom:6px; letter-spacing:2px;}
+  .float-note p{ font-size:0.82rem; color: var(--ink-soft); }
+
+  /* ---------- TRUST BAR ---------- */
+  .trust-bar{
+    background: var(--teal-900);
+    border-top:1px solid rgba(201,162,75,0.25);
+    padding:26px 0;
+  }
+  .trust-grid{
+    display:grid; grid-template-columns: repeat(5,1fr);
+    gap:20px;
+  }
+  .trust-item{ display:flex; align-items:center; gap:12px; color:rgba(250,248,245,0.9); }
+  .trust-item svg{ width:26px; height:26px; flex-shrink:0; color:var(--gold-500); }
+  .trust-item .t-title{ font-size:0.82rem; font-weight:600; }
+  .trust-item .t-sub{ font-size:0.72rem; color:rgba(250,248,245,0.55); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ max-width:640px; margin-bottom:56px; }
+  .sec-head h2{ font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top:16px; }
+  .sec-head p{ color: var(--ink-soft); margin-top:18px; font-size:1.02rem; }
+  .sec-pad{ padding:110px 0; }
+  .sec-num{ font-family:var(--serif); font-style:italic; color: var(--line); font-size:5rem; position:absolute; top:20px; right:32px; line-height:1; z-index:0; user-select:none; }
+
+  /* ---------- SERVICES ---------- */
+  .services-wrap{ background: var(--cream-2); }
+  .services-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:1px; background: var(--line); border:1px solid var(--line); }
+  .service-card{
+    background: var(--cream); padding:38px 34px; position:relative;
+    transition: background .3s ease;
+  }
+  .service-card:hover{ background:#fff; }
+  .service-card .s-icon{ width:38px; height:38px; color:var(--teal-900); margin-bottom:22px; }
+  .service-card h3{ font-size:1.15rem; margin-bottom:10px; }
+  .service-card p{ font-size:0.9rem; color: var(--ink-soft); }
+  .service-card .s-list{ margin-top:14px; font-size:0.78rem; color:var(--gold-600); font-weight:600; letter-spacing:0.02em; }
+
+  /* ---------- PORTFOLIO ---------- */
+  .filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:44px; }
+  .filter-btn{
+    padding:9px 18px; font-size:0.8rem; font-weight:600; border:1px solid var(--line);
+    border-radius:30px; cursor:pointer; background:transparent; color:var(--ink-soft);
+    transition: all .2s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{ background:var(--teal-900); color:var(--cream); border-color:var(--teal-900); }
+  .portfolio-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:28px; }
+  .p-card{ background:#fff; overflow:hidden; box-shadow:0 10px 30px rgba(15,46,44,0.06); border:1px solid var(--line); transition: transform .35s ease, box-shadow .35s ease; }
+  .p-card:hover{ transform: translateY(-6px); box-shadow:0 24px 40px rgba(15,46,44,0.14); }
+  .p-visual{ aspect-ratio:4/3; position:relative; overflow:hidden; }
+  .p-visual .tone{ position:absolute; inset:0; transition: transform .5s ease; }
+  .p-card:hover .p-visual .tone{ transform: scale(1.06); }
+  .p-tag{ position:absolute; top:14px; left:14px; background:rgba(10,43,40,0.85); color:var(--gold-300); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; padding:5px 12px; border-radius:20px; }
+  .p-body{ padding:22px 24px 26px; }
+  .p-body .p-loc{ font-size:0.72rem; color:var(--gold-600); text-transform:uppercase; letter-spacing:0.06em; font-weight:600; margin-bottom:6px; }
+  .p-body h4{ font-size:1.1rem; margin-bottom:8px; }
+  .p-body p{ font-size:0.86rem; color:var(--ink-soft); }
+  .p-foot{ margin-top:16px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:14px; font-size:0.8rem; }
+  .p-foot span:first-child{ color:var(--ink-soft); }
+  .p-foot span:last-child{ color:var(--teal-900); font-weight:600; }
+
+  .tone-office{ background: linear-gradient(150deg,#1b3c39,#0a2b28); }
+  .tone-office::before{ content:""; position:absolute; inset:14%; border:1px solid rgba(201,162,75,0.35); }
+  .tone-building{ background: linear-gradient(160deg,#c9a24b,#8a6127); }
+  .tone-land{ background: repeating-linear-gradient(45deg, #e8dcc0, #e8dcc0 12px, #d8c69f 12px, #d8c69f 24px); }
+  .tone-new{ background: linear-gradient(150deg,#241a12,#0a2b28); }
+
+  /* ---------- WHY US ---------- */
+  .why-wrap{ background: var(--teal-900); color: var(--cream); }
+  .why-wrap .eyebrow::before{ background:var(--gold-500);}
+  .why-wrap h2{ color: var(--cream); }
+  .why-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:1px; margin-top:20px; background: rgba(250,248,245,0.1);}
+  .why-card{ background: var(--teal-950); padding:34px 28px; }
+  .why-card svg{ width:30px; height:30px; color: var(--gold-500); margin-bottom:18px; }
+  .why-card h4{ color:var(--cream); font-size:1.02rem; margin-bottom:8px; }
+  .why-card p{ font-size:0.85rem; color: rgba(250,248,245,0.65); }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:30px; }
+  .review-card{ background:#fff; padding:40px; border-left:3px solid var(--gold-500); box-shadow:0 10px 30px rgba(15,46,44,0.06);}
+  .review-card .stars{ color:var(--gold-500); letter-spacing:3px; margin-bottom:20px; font-size:1rem;}
+  .review-card p.quote{ font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--teal-900); margin-bottom:24px; }
+  .review-card .who{ display:flex; align-items:center; gap:14px; }
+  .avatar{ width:44px; height:44px; border-radius:50%; background:var(--teal-900); color:var(--gold-500); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.1rem; }
+  .who .name{ font-weight:600; font-size:0.92rem; }
+  .who .meta{ font-size:0.76rem; color:var(--ink-soft); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:70px; align-items:center; }
+  .about-visual{ position:relative; aspect-ratio:3/4; background: linear-gradient(165deg,#c9a24b,#0a2b28 65%); }
+  .about-visual::before{ content:""; position:absolute; inset:24px; border:1px solid rgba(250,248,245,0.4); }
+  .about-visual .quote-block{ position:absolute; bottom:32px; left:32px; right:32px; color:#fff; }
+  .about-visual .quote-block .qmark{ font-family:var(--serif); font-size:3rem; color:var(--gold-500); line-height:0.5; }
+  .about-text p{ color: var(--ink-soft); margin-bottom:18px; font-size:1.02rem; }
+  .about-stats{ display:flex; gap:40px; margin-top:32px; padding-top:32px; border-top:1px solid var(--line); }
+  .about-stats div span{ display:block; }
+  .about-stats .num{ font-family:var(--serif); font-size:1.8rem; color:var(--teal-900); }
+  .about-stats .lbl{ font-size:0.76rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{ background: var(--cream-2); }
+  .contact-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:60px; }
+  .contact-info-card{ background:var(--teal-900); color:var(--cream); padding:44px; }
+  .contact-info-card h3{ color:var(--cream); font-size:1.3rem; margin-bottom:24px; }
+  .c-row{ display:flex; gap:16px; margin-bottom:22px; align-items:flex-start; }
+  .c-row svg{ width:20px; height:20px; color:var(--gold-500); flex-shrink:0; margin-top:2px; }
+  .c-row .c-label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:rgba(250,248,245,0.55); margin-bottom:3px; }
+  .c-row a, .c-row span.val{ font-size:0.95rem; }
+  .map-embed{ margin-top:28px; border:1px solid rgba(201,162,75,0.3); overflow:hidden; }
+  .map-embed iframe{ width:100%; height:210px; border:0; filter: grayscale(0.15) contrast(1.05); display:block; }
+
+  form.rdv-form{ background:#fff; padding:44px; box-shadow:0 10px 40px rgba(15,46,44,0.08); }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field.full{ grid-column: 1 / -1; }
+  .field label{ font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); font-weight:600; }
+  .field input, .field select, .field textarea{
+    border:1px solid var(--line); padding:12px 14px; font-family:var(--sans); font-size:0.92rem;
+    background: var(--cream); border-radius:2px; color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--gold-500); outline-offset:1px; border-color:var(--gold-500); }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .form-note{ font-size:0.78rem; color:var(--ink-soft); margin-top:14px; }
+  .form-success{ display:none; background:#eef6ef; border-left:3px solid #3c8a4a; padding:14px 18px; font-size:0.88rem; margin-top:16px; color:#245a30; }
+  .form-error{ font-size:0.74rem; color:#a33; margin-top:4px; min-height:14px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background: var(--teal-950); color: rgba(250,248,245,0.7); padding:70px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:50px; margin-bottom:50px; }
+  .footer-col h5{ color:var(--cream); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px; }
+  .footer-col ul li{ margin-bottom:10px; font-size:0.86rem; }
+  .footer-col ul li a:hover{ color: var(--gold-500); }
+  .footer-brand .mark{ font-family:var(--serif); font-size:1.5rem; color:var(--cream); }
+  .footer-brand .mark b{ color:var(--gold-500); font-weight:500; }
+  .footer-brand p{ font-size:0.85rem; margin-top:14px; max-width:34ch; }
+  .socials{ display:flex; gap:12px; margin-top:20px; }
+  .socials a{ width:36px; height:36px; border:1px solid rgba(250,248,245,0.25); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .socials a:hover{ border-color:var(--gold-500); }
+  .socials svg{ width:16px; height:16px; }
+  .footer-bottom{ border-top:1px solid rgba(250,248,245,0.12); padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.76rem; }
+
+  /* ---------- SKIP / FOCUS ---------- */
+  a.skip-link{ position:absolute; left:-999px; top:0; background:var(--gold-500); color:var(--teal-950); padding:12px 18px; z-index:999; }
+  a.skip-link:focus{ left:12px; top:12px; }
+  :focus-visible{ outline:2px solid var(--gold-500); outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1000px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ max-width:380px; margin:0 auto; }
+    .trust-grid{ grid-template-columns: repeat(2,1fr); row-gap:24px; }
+    .services-grid{ grid-template-columns: repeat(2,1fr); }
+    .portfolio-grid{ grid-template-columns: repeat(2,1fr); }
+    .why-grid{ grid-template-columns: repeat(2,1fr); }
+    .reviews-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px){
+    nav.main-nav{
+      position:fixed; top:0; right:0; height:100vh; width:78%; max-width:340px;
+      background: var(--teal-950); flex-direction:column; align-items:flex-start;
+      padding:100px 32px 40px; gap:26px;
+      transform: translateX(100%); transition: transform .35s ease;
+    }
+    nav.main-nav.open{ transform: translateX(0); }
+    .burger{ display:flex; }
+    .header-actions .btn-gold{ display:none; }
+    .services-grid, .portfolio-grid, .why-grid, .footer-grid{ grid-template-columns: 1fr; }
+    .trust-grid{ grid-template-columns:1fr 1fr; }
+    .form-row{ grid-template-columns:1fr; }
+    .sec-pad{ padding:70px 0; }
+    .float-note{ position:static; margin-top:20px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Aller au contenu principal</a>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="Israël Immobilier Tout Kinshasa, accueil">
+      <span class="mark">ISRAËL <b>IMMOBILIER</b></span>
+      <span class="sub">Tout Kinshasa · RD Congo</span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#biens">Biens</a>
+      <a href="#apropos">À propos</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#contact" class="btn btn-gold">Prendre rendez-vous</a>
+      <button class="burger" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- WhatsApp float -->
+<a class="wa-float" href="https://wa.me/243890423591" target="_blank" rel="noopener" aria-label="Contacter Israël Immobilier Tout Kinshasa sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#C9A24B"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.41.49-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.04.94 1.92 1.23 2.2 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.53.72 1.79.85.26.14.44.2.5.31.07.12.07.66-.17 1.33Z"/></svg>
+</a>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="accueil" style="--hero-art:none;">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow hero-tag">Agence immobilière · Kinshasa, RD Congo</span>
+        <h1>Votre confiance, <em>notre priorité</em></h1>
+        <p class="lead">Israël Immobilier Tout Kinshasa accompagne particuliers, entreprises et investisseurs étrangers dans la vente, la location, la gestion et le conseil de terrains, maisons, villas, immeubles et locaux commerciaux à Kinshasa — avec professionnalisme, transparence et efficacité.</p>
+        <div class="hero-ctas">
+          <a href="#biens" class="btn btn-gold">Voir nos biens</a>
+          <a href="#contact" class="btn btn-outline">Nous contacter</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span class="num">24/7</span>
+            <span class="lbl">Ouvert 24h/24</span>
+          </div>
+          <div>
+            <span class="num">4</span>
+            <span class="lbl">Pôles de services</span>
+          </div>
+          <div>
+            <span class="num">100%</span>
+            <span class="lbl">Accompagnement sur mesure</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="property-card">
+          <div class="card-tag-top">Portfolio — Kinshasa</div>
+          <div class="wall"></div>
+          <div class="marble"></div>
+          <div class="leather"></div>
+          <div class="frame-caption">
+            <span>Dossier immobilier</span>
+            <span>N°01</span>
+          </div>
+        </div>
+        <div class="float-note">
+          <div class="stars">🏠</div>
+          <p>« Votre partenaire de confiance pour tous vos projets immobiliers en RDC. »</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST BAR ============ -->
+  <div class="trust-bar">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><div class="t-title">Kinshasa</div><div class="t-sub">RD Congo</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <div><div class="t-title">Vente &amp; Location</div><div class="t-sub">Terrains, maisons, villas</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <div><div class="t-title">Gestion &amp; Conseil</div><div class="t-sub">Accompagnement des investisseurs</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <div><div class="t-title">Ouvert 24h/24</div><div class="t-sub">Lun–Sam (Dim : fermé)</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        <div><div class="t-title">Réseau international</div><div class="t-sub">Chine, Europe, Afrique, ONG</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services-wrap sec-pad" id="services">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="dossier-tag">Dossier 01</span>
+        <span class="eyebrow" style="margin-top:14px;">Nos domaines d'expertise</span>
+        <h2>Vente, location, gestion et conseil</h2>
+        <p>Un accompagnement complet pour tous vos projets immobiliers à Kinshasa — de la recherche du bien jusqu'à la sécurisation de la transaction.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="services-grid reveal">
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+          <h3>Vente de terrains</h3>
+          <p>Parcelles constructibles à Kinshasa et alentours, pour vos projets résidentiels ou commerciaux.</p>
+          <div class="s-list">Vente de terrains</div>
+        </div>
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21h16M6 21V10M18 21V10M4 10l8-6 8 6M9 14h.01M15 14h.01"/></svg>
+          <h3>Vente &amp; location de biens</h3>
+          <p>Maisons, villas, appartements et immeubles à vendre ou à louer partout à Kinshasa.</p>
+          <div class="s-list">Vente et location de maisons, villas et appartements</div>
+        </div>
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 3h6l2 4-5 12L7 7l2-4Z"/><path d="M7 7h10"/></svg>
+          <h3>Locaux commerciaux</h3>
+          <p>Vente et location de locaux commerciaux adaptés à votre activité, en ville comme en périphérie.</p>
+          <div class="s-list">Locaux commerciaux</div>
+        </div>
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10h18M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 10v10h16V10"/></svg>
+          <h3>Recherche sur mesure</h3>
+          <p>Identification de biens correspondant précisément à votre budget et à vos critères.</p>
+          <div class="s-list">Recherche de biens sur mesure</div>
+        </div>
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3v18h18M8 17V9m5 8V5m5 12v-6"/></svg>
+          <h3>Gestion &amp; accompagnement</h3>
+          <p>Suivi et accompagnement des investisseurs, entreprises et institutions dans leurs projets.</p>
+          <div class="s-list">Accompagnement des investisseurs</div>
+        </div>
+
+        <div class="service-card">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V8l8-5 8 5v13M9 21v-7h6v7"/><path d="M13 3l7 4"/></svg>
+          <h3>Conseil &amp; sécurisation</h3>
+          <p>Un accompagnement pour investir en toute sécurité, avec professionnalisme et transparence.</p>
+          <div class="s-list">Conseil immobilier</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="sec-pad" id="biens" style="position:relative;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="dossier-tag">Dossier 02</span>
+        <span class="eyebrow" style="margin-top:14px;">Portfolio</span>
+        <h2>Une sélection de biens à Kinshasa</h2>
+        <p>Exemples représentatifs de notre portefeuille — visuels d'illustration, biens à consulter sur demande auprès de notre équipe.</p>
+      </div>
+
+      <div class="filters reveal" role="tablist" aria-label="Filtrer les biens">
+        <button class="filter-btn active" data-filter="all">Tous les biens</button>
+        <button class="filter-btn" data-filter="bureaux">Locaux commerciaux</button>
+        <button class="filter-btn" data-filter="immeubles">Immeubles</button>
+        <button class="filter-btn" data-filter="terrains">Terrains</button>
+        <button class="filter-btn" data-filter="neuf">Maisons &amp; villas</button>
+      </div>
+
+      <div class="portfolio-grid reveal" id="portfolio-grid">
+
+        <article class="p-card" data-cat="bureaux">
+          <div class="p-visual"><div class="tone tone-office"></div><span class="p-tag">Local commercial</span></div>
+          <div class="p-body">
+            <div class="p-loc">Gombe, Kinshasa</div>
+            <h4>Local commercial — Gombe</h4>
+            <p>Espace commercial aménageable, idéal boutique, bureau ou représentation.</p>
+            <div class="p-foot"><span>Location</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="immeubles">
+          <div class="p-visual"><div class="tone tone-building"></div><span class="p-tag">Immeuble</span></div>
+          <div class="p-body">
+            <div class="p-loc">Limete, Kinshasa</div>
+            <h4>Immeuble — Limete</h4>
+            <p>Immeuble à usage mixte, rez-de-chaussée commercial et étages en location.</p>
+            <div class="p-foot"><span>Vente / Location</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="terrains">
+          <div class="p-visual"><div class="tone tone-land"></div><span class="p-tag">Terrain</span></div>
+          <div class="p-body">
+            <div class="p-loc">Périphérie de Kinshasa</div>
+            <h4>Terrain constructible — Périphérie</h4>
+            <p>Parcelle viabilisable, adaptée à un projet résidentiel ou commercial.</p>
+            <div class="p-foot"><span>Vente</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="neuf">
+          <div class="p-visual"><div class="tone tone-new"></div><span class="p-tag">Villa</span></div>
+          <div class="p-body">
+            <div class="p-loc">Ngaliema, Kinshasa</div>
+            <h4>Villa — Ngaliema</h4>
+            <p>Villa moderne, idéale résidence familiale ou investissement locatif.</p>
+            <div class="p-foot"><span>Vente</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="bureaux">
+          <div class="p-visual"><div class="tone tone-office"></div><span class="p-tag">Local commercial</span></div>
+          <div class="p-body">
+            <div class="p-loc">Kintambo, Kinshasa</div>
+            <h4>Local commercial — Kintambo</h4>
+            <p>Espace cloisonné avec accueil, idéal pour une activité commerciale ou de services.</p>
+            <div class="p-foot"><span>Location</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="immeubles">
+          <div class="p-visual"><div class="tone tone-building"></div><span class="p-tag">Immeuble</span></div>
+          <div class="p-body">
+            <div class="p-loc">Lemba, Kinshasa</div>
+            <h4>Immeuble de standing — Lemba</h4>
+            <p>Immeuble entièrement rénové, adapté à un usage commercial ou résidentiel.</p>
+            <div class="p-foot"><span>Vente</span><span>Nous consulter</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="why-wrap sec-pad">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="dossier-tag" style="border-color:rgba(250,248,245,0.3); color:rgba(250,248,245,0.6);">Dossier 03</span>
+        <span class="eyebrow" style="margin-top:14px;">Pourquoi choisir Israël Immobilier</span>
+        <h2>Votre confiance, notre priorité</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <h4>Professionnalisme</h4>
+          <p>Une équipe expérimentée qui vous accompagne à chaque étape de votre projet immobilier.</p>
+        </div>
+        <div class="why-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+          <h4>Transparence</h4>
+          <p>Des informations claires et fiables pour investir en toute sécurité à Kinshasa.</p>
+        </div>
+        <div class="why-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <h4>Efficacité</h4>
+          <p>Un traitement rapide de vos demandes, de la recherche du bien à la conclusion de l'accord.</p>
+        </div>
+        <div class="why-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10h18M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 10v10h16V10"/></svg>
+          <h4>Réseau national &amp; international</h4>
+          <p>Nous collaborons avec des entreprises, ONG, institutions et investisseurs chinois, européens et africains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="sec-pad" id="avis">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="dossier-tag">Dossier 04</span>
+        <span class="eyebrow" style="margin-top:14px;">Nos engagements</span>
+        <h2>Ce que nous vous garantissons</h2>
+      </div>
+      <div class="reviews-grid reveal">
+        <div class="review-card">
+          <div class="stars">🤝</div>
+          <p class="quote">« Nous accompagnons chaque client — particulier, entreprise ou institution — avec professionnalisme et transparence. »</p>
+          <div class="who">
+            <div class="avatar">I</div>
+            <div><div class="name">Israël Immobilier</div><div class="meta">Notre engagement</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">🌍</div>
+          <p class="quote">« De la recherche du bien à la sécurisation de la transaction, nous investissons à vos côtés en toute sécurité. »</p>
+          <div class="who">
+            <div class="avatar">K</div>
+            <div><div class="name">Tout Kinshasa</div><div class="meta">Notre engagement</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec-pad" id="apropos" style="background:var(--cream-2);">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="quote-block">
+          <span class="qmark">"</span>
+          <p style="font-family:var(--serif); font-style:italic; font-size:1.05rem;">Votre confiance, notre priorité.</p>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="dossier-tag">Dossier 05</span>
+        <span class="eyebrow" style="margin-top:14px;">À propos d'Israël Immobilier</span>
+        <h2 style="margin:16px 0 22px;">Votre partenaire de confiance à Kinshasa</h2>
+        <p>Israël Immobilier Tout Kinshasa est votre partenaire de confiance pour tous vos projets immobiliers en République Démocratique du Congo. Vous recherchez un terrain, une maison, une villa, un immeuble ou un local commercial à Kinshasa ? Vous souhaitez investir en toute sécurité ? Nous vous accompagnons avec professionnalisme, transparence et efficacité.</p>
+        <p>Nous collaborons avec des entreprises nationales et internationales, des investisseurs étrangers, des sociétés chinoises, européennes et africaines, des ONG et institutions, ainsi que des particuliers à la recherche de biens immobiliers.</p>
+        <p>Nos services couvrent la vente de terrains, la vente et la location de maisons, villas et appartements, la recherche de biens sur mesure ainsi que l'accompagnement des investisseurs.</p>
+        <div class="about-stats">
+          <div><span class="num">4</span><span class="lbl">Pôles de services</span></div>
+          <div><span class="num">24/7</span><span class="lbl">Ouvert 24h/24</span></div>
+          <div><span class="num">1</span><span class="lbl">Adresse à Kinshasa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact-wrap sec-pad" id="contact">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="dossier-tag">Dossier 06</span>
+        <span class="eyebrow" style="margin-top:14px;">Contact</span>
+        <h2>Parlons de votre projet immobilier</h2>
+        <p>Ouvert 24h/24 du lundi au samedi — fermé le dimanche. Contactez-nous à tout moment.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-info-card">
+            <h3>Coordonnées</h3>
+            <div class="c-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><div class="c-label">Adresse</div><span class="val">Kinshasa, République Démocratique du Congo</span></div>
+            </div>
+            <div class="c-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.11 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.65a2 2 0 0 1-.45 2.11L8.09 9.63a16 16 0 0 0 6 6l1.15-1.15a2 2 0 0 1 2.11-.45c.86.3 1.75.51 2.65.63A2 2 0 0 1 22 16.92Z"/></svg>
+              <div><div class="c-label">Téléphone</div><a class="val" href="tel:+243890423591">+243 890 423 591</a> / <a class="val" href="tel:+24399763591">+243 997 635 91</a></div>
+            </div>
+            <div class="c-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
+              <div><div class="c-label">WhatsApp</div><a class="val" href="https://wa.me/243890423591" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+            </div>
+            <div class="c-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <div><div class="c-label">Horaires</div><span class="val">Ouvert 24h/24 · Lun–Sam · Fermé le dimanche</span></div>
+            </div>
+            <div class="map-embed">
+              <iframe src="https://maps.google.com/maps?q=Kinshasa%2C%20Congo&t=&z=12&ie=UTF8&iwloc=&output=embed" title="Localisation Israël Immobilier Tout Kinshasa sur Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <form class="rdv-form" id="rdv-form" novalidate>
+            <h3 style="margin-bottom:22px;">Demande de rendez-vous</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-nom">Nom complet</label>
+                <input type="text" id="f-nom" name="nom" required autocomplete="name">
+                <div class="form-error" id="err-nom"></div>
+              </div>
+              <div class="field">
+                <label for="f-tel">Téléphone</label>
+                <input type="tel" id="f-tel" name="telephone" required autocomplete="tel">
+                <div class="form-error" id="err-tel"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input type="email" id="f-email" name="email" required autocomplete="email">
+                <div class="form-error" id="err-email"></div>
+              </div>
+              <div class="field">
+                <label for="f-service">Service concerné</label>
+                <select id="f-service" name="service" required>
+                  <option value="">Sélectionner…</option>
+                  <option>Vente de terrains</option>
+                  <option>Vente de maison / villa / appartement</option>
+                  <option>Location de maison / villa / appartement</option>
+                  <option>Vente / location de local commercial</option>
+                  <option>Vente / location d'immeuble</option>
+                  <option>Recherche de bien sur mesure</option>
+                  <option>Gestion &amp; accompagnement investisseur</option>
+                  <option>Conseil immobilier</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field full">
+                <label for="f-message">Votre message</label>
+                <textarea id="f-message" name="message" required placeholder="Décrivez votre projet ou votre besoin…"></textarea>
+                <div class="form-error" id="err-message"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">Envoyer ma demande</button>
+            <p class="form-note">En soumettant ce formulaire, vous acceptez d'être contacté par Israël Immobilier Tout Kinshasa au sujet de votre demande.</p>
+            <div class="form-success" id="form-success" role="status">Votre demande a bien été envoyée. Notre équipe vous recontactera sous peu.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <span class="mark">ISRAËL <b>IMMOBILIER</b></span>
+        <p>Agence immobilière basée à Kinshasa, au service des particuliers, entreprises et investisseurs en RDC. Votre confiance, notre priorité.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H15V6.5h-1.7C11.4 6.5 10 7.9 10 9.9V11H8.5v2.5H10V21h2.5v-7.5H14l.5-2.5h-2V9.9c0-.5.3-.9.9-.9Z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H4.06V20h2.88V8.5ZM5.5 4a1.67 1.67 0 1 0 0 3.34A1.67 1.67 0 0 0 5.5 4ZM20 13.6c0-3-1.6-4.4-3.74-4.4a3.23 3.23 0 0 0-2.93 1.6V8.5H10.5c.04.9 0 11.5 0 11.5h2.83v-6.4c0-.34.02-.68.12-.93.27-.68.9-1.38 1.94-1.38 1.37 0 1.92 1.05 1.92 2.58V20H20v-6.4Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 6.26a2.46 2.46 0 1 1 0-4.92 2.46 2.46 0 0 1 0 4.92ZM16.9 6.9a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0ZM20 7.2c-.06-1.25-.34-2.36-1.24-3.26-.9-.9-2.01-1.18-3.26-1.24C14.24 2.64 9.76 2.64 8.5 2.7 7.25 2.76 6.14 3.04 5.24 3.94 4.34 4.84 4.06 5.95 4 7.2c-.06 1.26-.06 5.74 0 7 .06 1.25.34 2.36 1.24 3.26.9.9 2 1.18 3.26 1.24 1.26.06 5.74.06 7 0 1.25-.06 2.36-.34 3.26-1.24.9-.9 1.18-2.01 1.24-3.26.06-1.26.06-5.74 0-7Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#biens">Biens</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#avis">Avis</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Vente de terrains</a></li>
+          <li><a href="#services">Vente &amp; location</a></li>
+          <li><a href="#services">Gestion &amp; accompagnement</a></li>
+          <li><a href="#services">Conseil immobilier</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Kinshasa, RD Congo</li>
+          <li><a href="tel:+243890423591">+243 890 423 591</a></li>
+          <li><a href="tel:+24399763591">+243 997 635 91</a></li>
+          <li><a href="https://wa.me/243890423591" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Israël Immobilier Tout Kinshasa. Tous droits réservés.</span>
+      <span>Mentions légales · Plan du site</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burger-btn');
+  const nav = document.getElementById('main-nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Portfolio filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.p-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Contact form validation
+  const form = document.getElementById('rdv-form');
+  const successMsg = document.getElementById('form-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const nom = document.getElementById('f-nom');
+    const tel = document.getElementById('f-tel');
+    const email = document.getElementById('f-email');
+    const msg = document.getElementById('f-message');
+
+    document.getElementById('err-nom').textContent = '';
+    document.getElementById('err-tel').textContent = '';
+    document.getElementById('err-email').textContent = '';
+    document.getElementById('err-message').textContent = '';
+
+    if (!nom.value.trim()) { document.getElementById('err-nom').textContent = 'Veuillez indiquer votre nom.'; valid = false; }
+    if (!tel.value.trim()) { document.getElementById('err-tel').textContent = 'Veuillez indiquer votre téléphone.'; valid = false; }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) { document.getElementById('err-email').textContent = 'Adresse e-mail invalide.'; valid = false; }
+    if (!msg.value.trim()) { document.getElementById('err-message').textContent = 'Veuillez décrire votre demande.'; valid = false; }
+
+    if (valid) {
+      successMsg.style.display = 'block';
+      form.reset();
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+
+</body>
+</html>
